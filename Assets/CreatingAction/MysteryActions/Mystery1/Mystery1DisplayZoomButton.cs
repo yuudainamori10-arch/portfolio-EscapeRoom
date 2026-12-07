@@ -7,8 +7,8 @@ public class Mystery1DisplayZoomButton : MonoBehaviour
 
     void OnTriggerStay(Collider other)
     {
-        //プレイヤーが接近したときかつ、引き出しが開いているときにボタンを表示する
-        if (other.CompareTag("Player") && DrawerOpen.drawerOpenInstance.GetDrawerOpenFlag())
+        //プレイヤーが接近したときかつ、引き出しが開いているときにボタンを表示する（拡大中は表示しない）
+        if (other.CompareTag("Player") && !ZoomState.IsZooming && DrawerOpen.drawerOpenInstance.GetDrawerOpenFlag())
         {
             zoomButton.SetActive(true);
         }

@@ -19,6 +19,7 @@ public class Mystery1ZoomEndCamera : MonoBehaviour
             centerPoint.SetActive(true);
             zoomButton.SetActive(true);
             zoomEndButton.SetActive(false);
+            ZoomState.IsZooming = false;
             CursorManager.cursorManagerInstance.HideCursor();
         }
     }

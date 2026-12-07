@@ -71,6 +71,7 @@ public class Mystery3ZoomCamera : MonoBehaviour, IResetInterface
             centerPoint.SetActive(false);
             zoomButton.SetActive(false);
             zoomEndButton.SetActive(true);
+            ZoomState.IsZooming = true;
             CursorManager.cursorManagerInstance.UnlockCursor();
         }
     }
@@ -96,5 +97,6 @@ public class Mystery3ZoomCamera : MonoBehaviour, IResetInterface
         centerPoint.SetActive(true);
         zoomButton.SetActive(false);
         zoomEndButton.SetActive(false);
+        ZoomState.IsZooming = false;
     }
 }

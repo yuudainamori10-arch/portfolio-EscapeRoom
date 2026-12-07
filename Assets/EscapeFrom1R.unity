@@ -3522,10 +3522,10 @@ RectTransform:
   - {fileID: 142566251}
   m_Father: {fileID: 2049885772}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1087.5, y: -970}
-  m_SizeDelta: {x: 80, y: 80}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &159999075
 MonoBehaviour:
@@ -5063,6 +5063,7 @@ GameObject:
   - component: {fileID: 241783947}
   - component: {fileID: 241783949}
   - component: {fileID: 241783948}
+  - component: {fileID: 241783950}
   m_Layer: 5
   m_Name: ZoomButtonUI
   m_TagString: Untagged
@@ -5136,6 +5137,23 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &241783950
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 241783946}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb01e865cac07914d953d77e6df4c33f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZoomCamera
+  mainCamera: {fileID: 418149909}
+  zoomCamera: {fileID: 173142696}
+  centerPoint: {fileID: 583876583}
+  zoomButton: {fileID: 459533292}
+  zoomEndButton: {fileID: 787556589}
 --- !u!1 &241911742
 GameObject:
   m_ObjectHideFlags: 0
@@ -5870,10 +5888,10 @@ RectTransform:
   - {fileID: 201324435}
   m_Father: {fileID: 2049885772}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1172.5, y: -970}
-  m_SizeDelta: {x: 80, y: 80}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &266436003
 MonoBehaviour:
@@ -5937,6 +5955,7 @@ GameObject:
   - component: {fileID: 268091100}
   - component: {fileID: 268091102}
   - component: {fileID: 268091101}
+  - component: {fileID: 268091103}
   m_Layer: 5
   m_Name: ZoomButtonUI
   m_TagString: Untagged
@@ -6010,6 +6029,23 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &268091103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 268091099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bf179df1598ec348aa123c1277934d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WallClockStateManagement
+  mainCamera: {fileID: 418149909}
+  zoomCamera: {fileID: 1757607952}
+  centerPoint: {fileID: 583876583}
+  zoomButton: {fileID: 799041528}
+  zoomEndButton: {fileID: 1573160811}
 --- !u!1 &273128685
 GameObject:
   m_ObjectHideFlags: 0
@@ -6044,9 +6080,9 @@ RectTransform:
   - {fileID: 515460263}
   m_Father: {fileID: 721042953}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 211, y: -66}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 420, y: 130}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &273128687
@@ -7720,7 +7756,6 @@ GameObject:
   - component: {fileID: 413019318}
   - component: {fileID: 413019317}
   - component: {fileID: 413019319}
-  - component: {fileID: 413019321}
   - component: {fileID: 413019322}
   m_Layer: 5
   m_Name: ZoomButton
@@ -7804,7 +7839,7 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 413019321}
+        - m_Target: {fileID: 670806790}
           m_TargetAssemblyTypeName: ZoomCamera, Assembly-CSharp
           m_MethodName: ChangeZoomCamera
           m_Mode: 1
@@ -7816,23 +7851,6 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
---- !u!114 &413019321
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 413019314}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 66b0c0d7de308ab448a47e86368dceba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ZoomCamera
-  mainCamera: {fileID: 418149909}
-  zoomCamera: {fileID: 2030423215}
-  centerPoint: {fileID: 583876583}
-  zoomButton: {fileID: 413019314}
-  zoomEndButton: {fileID: 1577238739}
 --- !u!65 &413019322
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8674,10 +8692,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1910130543}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 538.45, y: -118.6}
-  m_SizeDelta: {x: 1056.9, y: 217.2}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &453515284
 MonoBehaviour:
@@ -8849,10 +8867,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1621531032}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 375.005, y: -108.6}
-  m_SizeDelta: {x: 750.01, y: 217.2}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &458751629
 MonoBehaviour:
@@ -8986,8 +9004,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 688543793}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -9103,7 +9121,6 @@ GameObject:
   - component: {fileID: 459533298}
   - component: {fileID: 459533297}
   - component: {fileID: 459533296}
-  - component: {fileID: 459533299}
   - component: {fileID: 459533294}
   m_Layer: 5
   m_Name: ZoomButton
@@ -9170,7 +9187,7 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 459533299}
+        - m_Target: {fileID: 241783950}
           m_TargetAssemblyTypeName: ZoomCamera, Assembly-CSharp
           m_MethodName: ChangeZoomCamera
           m_Mode: 1
@@ -9220,23 +9237,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 459533292}
   m_CullTransparentMesh: 1
---- !u!114 &459533299
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 459533292}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fb01e865cac07914d953d77e6df4c33f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ZoomCamera
-  mainCamera: {fileID: 418149909}
-  zoomCamera: {fileID: 173142696}
-  centerPoint: {fileID: 583876583}
-  zoomButton: {fileID: 459533292}
-  zoomEndButton: {fileID: 787556589}
 --- !u!1 &465484781 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1800321547486124076, guid: 680503713abcfb149bae4f505b6c449c, type: 3}
@@ -10247,10 +10247,10 @@ RectTransform:
   - {fileID: 1462017286}
   m_Father: {fileID: 2049885772}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 917.5, y: -970}
-  m_SizeDelta: {x: 80, y: 80}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &554214438
 MonoBehaviour:
@@ -10335,10 +10335,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 896399546}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 267.805, y: -72.405}
-  m_SizeDelta: {x: 535.61, y: 144.81}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &562723324
 MonoBehaviour:
@@ -12246,10 +12246,10 @@ RectTransform:
   - {fileID: 444295011}
   m_Father: {fileID: 2049885772}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 832.5, y: -970}
-  m_SizeDelta: {x: 80, y: 80}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &629197267
 MonoBehaviour:
@@ -12643,6 +12643,7 @@ GameObject:
   - component: {fileID: 670806786}
   - component: {fileID: 670806789}
   - component: {fileID: 670806788}
+  - component: {fileID: 670806790}
   m_Layer: 5
   m_Name: ZoomButtonUI
   m_TagString: Untagged
@@ -12716,6 +12717,23 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &670806790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 670806785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66b0c0d7de308ab448a47e86368dceba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZoomCamera
+  mainCamera: {fileID: 418149909}
+  zoomCamera: {fileID: 2030423215}
+  centerPoint: {fileID: 583876583}
+  zoomButton: {fileID: 413019314}
+  zoomEndButton: {fileID: 1577238739}
 --- !u!43 &675552410
 Mesh:
   m_ObjectHideFlags: 0
@@ -14011,7 +14029,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 475, y: -173}
-  m_SizeDelta: {x: 422, y: 132}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &721042954
 MonoBehaviour:
@@ -15154,7 +15172,6 @@ GameObject:
   - component: {fileID: 799041532}
   - component: {fileID: 799041531}
   - component: {fileID: 799041530}
-  - component: {fileID: 799041529}
   m_Layer: 5
   m_Name: ZoomButton
   m_TagString: Untagged
@@ -15162,23 +15179,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &799041529
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 799041528}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5bf179df1598ec348aa123c1277934d6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WallClockStateManagement
-  mainCamera: {fileID: 418149909}
-  zoomCamera: {fileID: 1757607952}
-  centerPoint: {fileID: 583876583}
-  zoomButton: {fileID: 799041528}
-  zoomEndButton: {fileID: 1573160811}
 --- !u!65 &799041530
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -15217,7 +15217,7 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 799041529}
+        - m_Target: {fileID: 268091103}
           m_TargetAssemblyTypeName: WallClockStateManagement, Assembly-CSharp
           m_MethodName: ChangeZoomCamera
           m_Mode: 1
@@ -16100,7 +16100,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 450, y: -708}
-  m_SizeDelta: {x: 535.61, y: 144.81}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &896399547
 MonoBehaviour:
@@ -19495,7 +19495,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 475, y: -374}
-  m_SizeDelta: {x: 422, y: 132}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1048503255
 MonoBehaviour:
@@ -23781,9 +23781,9 @@ RectTransform:
   - {fileID: 1151949632}
   m_Father: {fileID: 1048503254}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 211, y: -66}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 420, y: 130}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1362978652
@@ -28326,7 +28326,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -0.7, y: 66}
-  m_SizeDelta: {x: 750.01, y: 217.2}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1621531033
 MonoBehaviour:
@@ -29081,10 +29081,10 @@ RectTransform:
   - {fileID: 1396396746}
   m_Father: {fileID: 2049885772}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 747.5, y: -970}
-  m_SizeDelta: {x: 80, y: 80}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1743260526
 MonoBehaviour:
@@ -31977,10 +31977,10 @@ RectTransform:
   - {fileID: 1994084061}
   m_Father: {fileID: 2049885772}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1002.5, y: -970}
-  m_SizeDelta: {x: 80, y: 80}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1905101522
 MonoBehaviour:
@@ -32071,7 +32071,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 4.9, y: 294}
-  m_SizeDelta: {x: 1076.9, y: 237.2}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1910130544
 MonoBehaviour:
