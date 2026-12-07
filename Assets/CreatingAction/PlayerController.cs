@@ -28,6 +28,10 @@ public class PlayerController : MonoBehaviour, IResetInterface
     {
         rb = GetComponent<Rigidbody>();
         anime = GetComponent<Animator>();
+
+        //日本語入力（IME）がオンだとWASDのキー入力がIMEに取られて移動できなくなるため、ゲーム中は常にIMEを切る
+        //（このゲームでは日本語入力を使わない。Mystery3の回答も半角英数字のみ）
+        Input.imeCompositionMode = IMECompositionMode.Off;
     }
 
     void Update()
