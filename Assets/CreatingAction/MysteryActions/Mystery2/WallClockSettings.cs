@@ -12,9 +12,11 @@ public class WallClockSettings : MonoBehaviour, IResetInterface
 
     [SerializeField] Transform hourHand;   //短針（Clock/Arrow/HourHand）
     [SerializeField] Transform minuteHand; //長針（Clock/Arrow/MinuteHand）
+    [SerializeField] Transform secondHand; //秒針（Clock/Arrow/SecondHand）。色だけ設定し、角度は動かさない
 
     //針の色
-    [SerializeField] Color hourHandColor = Color.black;
+    [SerializeField] Color hourHandColor = Color.white;
+    [SerializeField] Color secondHandColor = Color.black;
     [SerializeField] Color yellowMinuteHandColor = new Color(1f, 0.92f, 0f, 1f);
     [SerializeField] Color greenMinuteHandColor = new Color(0f, 1f, 0f, 1f);
 
@@ -26,6 +28,7 @@ public class WallClockSettings : MonoBehaviour, IResetInterface
     Vector3 minuteHandBaseEuler;
     Renderer[] hourHandRenderers;
     Renderer[] minuteHandRenderers;
+    Renderer[] secondHandRenderers;
 
     static readonly int ColorId = Shader.PropertyToID("_Color");
     static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
@@ -43,6 +46,7 @@ public class WallClockSettings : MonoBehaviour, IResetInterface
 
         hourHandRenderers = hourHand.GetComponentsInChildren<Renderer>(true);
         minuteHandRenderers = minuteHand.GetComponentsInChildren<Renderer>(true);
+        secondHandRenderers = secondHand.GetComponentsInChildren<Renderer>(true);
     }
 
     private void OnDestroy()
@@ -77,6 +81,9 @@ public class WallClockSettings : MonoBehaviour, IResetInterface
 
         SetHandColor(hourHandRenderers, hourHandColor);
         SetHandColor(minuteHandRenderers, minuteColor);
+
+        //秒針は共有のDefault-Materialのため、MaterialPropertyBlockでこの秒針だけ色を変える
+        SetHandColor(secondHandRenderers, secondHandColor);
     }
 
     private void SetHandAngle(Transform hand, Vector3 baseEuler, float clockAngle)
