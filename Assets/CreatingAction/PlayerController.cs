@@ -42,6 +42,15 @@ public class PlayerController : MonoBehaviour, IResetInterface
 
         speed = rb.linearVelocity.magnitude;
 
+        //謎の拡大中（メインカメラ非表示中）は移動しない（回答入力のWASDで動かないようにする）
+        if (!cameraTransform.gameObject.activeInHierarchy)
+        {
+            anime.SetFloat("verticalScore", 0f);
+            anime.SetFloat("horizontalScore", 0f);
+            rb.linearVelocity *= 0.99f;
+            return;
+        }
+
         if (speed < maxSpeed)
         {
             Vector3 moveDir = Vector3.zero;
