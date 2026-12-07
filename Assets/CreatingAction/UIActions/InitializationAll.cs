@@ -73,6 +73,21 @@ public class InitializationAll : MonoBehaviour
             //Mystery2：壁掛け時計の拡大表示を初期化
             WallClockStateManagement.wallClockZoomInstance.InitialzedObject();
 
+            //Mystery3：ずらす方向・量と問題（座標）・パスワードを作成（ヒントと回答の箱より先に呼ぶ）
+            Mystery3Manager.passwordInstance.InitialzedObject();
+
+            //Mystery3：ヒント1・ヒント2の文字を表示する
+            Mystery3HintDisplay.InitializeAllHints();
+
+            //Mystery3：回答の箱の入力欄・問題文を初期化する
+            Mystery3AnswerBoxDisplay.answerBoxDisplayInstance.InitialzedObject();
+
+            //Mystery3：回答の箱のふたを閉める
+            Mystery3BoxLidStateManagement.boxLidStateManagementInstance.InitialzedObject();
+
+            //Mystery3：ヒント・回答の箱の拡大表示を初期化する
+            Mystery3ZoomCamera.InitializeAllZoomPoints();
+
             return true;
         }
         catch(Exception ex)
