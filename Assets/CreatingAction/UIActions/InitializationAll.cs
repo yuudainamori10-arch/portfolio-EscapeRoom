@@ -88,6 +88,9 @@ public class InitializationAll : MonoBehaviour
             //Mystery3：ヒント・回答の箱の拡大表示を初期化する
             Mystery3ZoomCamera.InitializeAllZoomPoints();
 
+            //Mystery3：回答の箱をしまった戸棚（流し台の下）の扉を閉める
+            CabinetDoorOpen.InitializeAllDoors();
+
             return true;
         }
         catch(Exception ex)
