@@ -21,10 +21,14 @@ public class Mystery2ZoomCamera : MonoBehaviour, IResetInterface
     void Update()
     {
         //拡大ボタンのビルボード設定
-        Vector3 p = mainCamera.transform.position;
-        p.y = transform.position.y;
-        transform.LookAt(p);
-        transform.Rotate(0, 180, 0);
+        //（拡大中はボタンが非表示になるため、ボタンの親Canvasにアタッチしてクリック処理を止めない）
+        if (zoomButton.activeInHierarchy)
+        {
+            Vector3 p = mainCamera.transform.position;
+            p.y = zoomButton.transform.position.y;
+            zoomButton.transform.LookAt(p);
+            zoomButton.transform.Rotate(0, 180, 0);
+        }
 
 
         if (zoomCamera.gameObject.activeInHierarchy && Input.GetMouseButtonDown(0))
@@ -44,6 +48,7 @@ public class Mystery2ZoomCamera : MonoBehaviour, IResetInterface
             centerPoint.SetActive(false);
             zoomButton.SetActive(false);
             zoomEndButton.SetActive(true);
+            ZoomState.IsZooming = true;
             CursorManager.cursorManagerInstance.UnlockCursor();
         }
     }
@@ -69,5 +74,6 @@ public class Mystery2ZoomCamera : MonoBehaviour, IResetInterface
         centerPoint.SetActive(true);
         zoomButton.SetActive(false);
         zoomEndButton.SetActive(false);
+        ZoomState.IsZooming = false;
     }
 }
