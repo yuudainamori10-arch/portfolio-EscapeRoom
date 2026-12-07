@@ -60,12 +60,11 @@ public class Mystery3AnswerBoxDisplay : MonoBehaviour, IResetInterface
         }
     }
 
-    //入力中は操作説明を表示し、IMEを切って半角英数字を直接受け取る
+    //入力中は操作説明を表示する（IMEはPlayerControllerでゲーム中ずっと切っているため、半角英数字を直接受け取れる）
     private void SetInputting(bool inputting)
     {
         isInputting = inputting;
         inputGuide.SetActive(inputting);
-        Input.imeCompositionMode = inputting ? IMECompositionMode.Off : IMECompositionMode.Auto;
     }
 
     //英大文字・数字だけを左の欄から順に入れる
