@@ -91,6 +91,9 @@ public class InitializationAll : MonoBehaviour
             //Mystery3：回答の箱をしまった戸棚（流し台の下）の扉を閉める
             CabinetDoorOpen.InitializeAllDoors();
 
+            //Mystery4：洗面台の鏡・ドアの鏡の拡大表示を初期化する（背中の紙はMemoManagerが貼り直す）
+            Mystery4ZoomCamera.InitializeAllZoomPoints();
+
             return true;
         }
         catch(Exception ex)

@@ -6,6 +6,9 @@ public class RestRoomDoorOpen : MonoBehaviour, IResetInterface
     Animator animator;
     public static RestRoomDoorOpen openInstance;
     private bool openEnableFlag = true; //ドアが閉まっているときをtrue、開いているときをfalse
+
+    //ドアが開いているか（Mystery4：ドアが閉じているときだけ合わせ鏡で背中が見える）
+    public bool IsOpen => !openEnableFlag;
     private void Awake()
     {
         if (openInstance is null)
