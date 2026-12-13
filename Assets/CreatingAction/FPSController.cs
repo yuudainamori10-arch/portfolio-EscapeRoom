@@ -16,6 +16,13 @@ public class FPSController : MonoBehaviour
 
     void Update()
     {
+        //拡大中はマウスで視点・プレイヤーの向きを変えない
+        //（ボタンを押すためにマウスを動かすとプレイヤーが回り、Mystery4の鏡に映るプレイヤーの向きも変わってしまうため）
+        if (ZoomState.IsZooming)
+        {
+            return;
+        }
+
         float xRot = Input.GetAxis("Mouse X") * Ysensityvity;
         float yRot = Input.GetAxis("Mouse Y") * Xsensityvity;
 

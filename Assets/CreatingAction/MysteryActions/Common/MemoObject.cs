@@ -31,7 +31,13 @@ public class MemoObject : MonoBehaviour, IPointerDownHandler
     //クリックされたらアイテムスロットに入れて非表示にする
     public void OnPointerDown(PointerEventData eventData)
     {
-        if (item is null)
+        PickUp();
+    }
+
+    //メモをアイテムスロットに入れて非表示にする（Mystery4の頭の紙はボタンから呼ぶ）
+    public void PickUp()
+    {
+        if (item is null || !gameObject.activeSelf)
         {
             return;
         }
