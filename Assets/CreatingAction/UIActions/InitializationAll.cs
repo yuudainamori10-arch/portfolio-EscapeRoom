@@ -94,6 +94,18 @@ public class InitializationAll : MonoBehaviour
             //Mystery4：洗面台の鏡・ドアの鏡の拡大表示を初期化する（背中の紙はMemoManagerが貼り直す）
             Mystery4ZoomCamera.InitializeAllZoomPoints();
 
+            //Mystery5：光のパズルのお題とメモの回転を作成（メモと入力マスより先に呼ぶ）
+            Mystery5Manager.passwordInstance.InitialzedObject();
+
+            //Mystery5：お題のメモにマスと方角を表示する
+            Mystery5MemoDisplay.memoDisplayInstance.InitialzedObject();
+
+            //Mystery5：箱の上の入力マスをすべて消灯に戻す
+            Mystery5LightGrid.lightGridInstance.InitialzedObject();
+
+            //Mystery5：箱のふたを閉める（中のメモはMemoManagerが配置し直す）
+            Mystery5BoxLidStateManagement.boxLidStateManagementInstance.InitialzedObject();
+
             return true;
         }
         catch(Exception ex)
