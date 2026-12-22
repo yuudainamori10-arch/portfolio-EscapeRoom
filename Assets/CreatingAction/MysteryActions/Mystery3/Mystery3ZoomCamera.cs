@@ -56,7 +56,7 @@ public class Mystery3ZoomCamera : MonoBehaviour, IResetInterface
         }
 
         //拡大中はマウスでクリックした位置のボタン（確認ボタン・拡大終了ボタン）を押す
-        if (zoomCamera.gameObject.activeInHierarchy && Input.GetMouseButtonDown(0))
+        if (zoomCamera.gameObject.activeInHierarchy && Input.GetMouseButtonDown(0) && !ZoomState.ChangedThisFrame)
         {
             ClickAction();
         }

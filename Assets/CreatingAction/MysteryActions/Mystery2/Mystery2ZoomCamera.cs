@@ -31,7 +31,7 @@ public class Mystery2ZoomCamera : MonoBehaviour, IResetInterface
         }
 
 
-        if (zoomCamera.gameObject.activeInHierarchy && Input.GetMouseButtonDown(0))
+        if (zoomCamera.gameObject.activeInHierarchy && Input.GetMouseButtonDown(0) && !ZoomState.ChangedThisFrame)
         {
             ClickAction();
         }

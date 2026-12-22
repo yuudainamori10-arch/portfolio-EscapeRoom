@@ -34,7 +34,7 @@ public class WallClockStateManagement : MonoBehaviour, IResetInterface
         }
 
         //拡大中は拡大カメラからのクリックで拡大終了ボタンを押せるようにする
-        if (zoomCamera.gameObject.activeInHierarchy && Input.GetMouseButtonDown(0))
+        if (zoomCamera.gameObject.activeInHierarchy && Input.GetMouseButtonDown(0) && !ZoomState.ChangedThisFrame)
         {
             ClickAction();
         }
