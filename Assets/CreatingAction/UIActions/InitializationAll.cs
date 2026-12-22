@@ -23,7 +23,10 @@ public class InitializationAll : MonoBehaviour
             PlayerController.playerControllerInstance.InitialzedObject();
 
             //ゲーム内のアイテムをすべて表示する
-            ClickObj.clickObjInstance.InitialzedObject();
+            ClickObj.InitializeAllItems();
+
+            //部屋の電気をつける
+            RoomLightController.roomLightInstance.InitialzedObject();
 
             //アイテムスロットの初期化
             ItemSlotSetting.itemSlotInstance.InitialzedObject();

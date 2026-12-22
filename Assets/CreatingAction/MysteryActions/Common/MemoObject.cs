@@ -42,7 +42,11 @@ public class MemoObject : MonoBehaviour, IPointerDownHandler
             return;
         }
 
-        ItemSlotSetting.itemSlotInstance.SetItem(item);
+        //アイテムスロットがいっぱいのときは拾わない（拾うとメモが消えてしまうため）
+        if (!ItemSlotSetting.itemSlotInstance.SetItem(item))
+        {
+            return;
+        }
         gameObject.SetActive(false);
     }
 }

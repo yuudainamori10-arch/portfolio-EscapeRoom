@@ -1,8 +1,11 @@
+using System.Collections.Generic;
 using UnityEngine;
 
+//クリックするとアイテムスロットに入るアイテム（鍵・電池・リモコン）
 public class ClickObj : MonoBehaviour, IResetInterface
 {
-    public static ClickObj clickObjInstance;
+    //シーンにあるすべてのアイテム（ゲームの初期化時にまとめて元に戻す）
+    static readonly List<ClickObj> clickObjs = new List<ClickObj>();
     [SerializeField] ItemData.Type itemType;
     ItemData item;
 
@@ -14,17 +17,31 @@ public class ClickObj : MonoBehaviour, IResetInterface
 
     private void Awake()
     {
-        if (clickObjInstance is null)
-        {
-            clickObjInstance = this;
-        }
+        clickObjs.Add(this);
+    }
+
+    private void OnDestroy()
+    {
+        clickObjs.Remove(this);
     }
 
     public void OnClickObj()
     {
-        Debug.Log("[" + item + "]クリック判定〇");
-        ItemSlotSetting.itemSlotInstance.SetItem(item);
+        //アイテムスロットがいっぱいのときは拾わない（拾うとアイテムが消えてしまうため）
+        if (!gameObject.activeSelf || !ItemSlotSetting.itemSlotInstance.SetItem(item))
+        {
+            return;
+        }
         gameObject.SetActive(false);
+    }
+
+    //すべてのアイテムを元の場所に表示する
+    public static void InitializeAllItems()
+    {
+        foreach (ClickObj clickObj in clickObjs)
+        {
+            clickObj.InitialzedObject();
+        }
     }
 
     public void InitialzedObject()

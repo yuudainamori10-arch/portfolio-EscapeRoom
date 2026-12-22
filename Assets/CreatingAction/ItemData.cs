@@ -8,7 +8,10 @@ public class ItemData
     public enum Type
     {
         Key, //脱出用の鍵
-        Memo //Mystery1のパスワードが1桁書かれたメモ
+        Memo, //Mystery1のパスワードが1桁書かれたメモ
+        Battery, //リモコンに入れる電池
+        LightRemote, //電池の入っていないリモコン
+        LightRemoteWithBattery //電池入りリモコン（部屋の電気をON/OFFできる）
     }
 
     public Type type; //アイテムの種類

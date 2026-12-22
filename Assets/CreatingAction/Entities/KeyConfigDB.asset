@@ -25,3 +25,5 @@ MonoBehaviour:
     slotIndex: 4
   - keyMapping: 54
     slotIndex: 5
+  - keyMapping: 55
+    slotIndex: 6

@@ -15,3 +15,9 @@ MonoBehaviour:
   itemList:
   - type: 0
     sprite: {fileID: 21300000, guid: b3a591ad139a22c40952d11b7abf8796, type: 3}
+  - type: 2
+    sprite: {fileID: 21300000, guid: 1c3fd25918506a242add9d46b6e69317, type: 3}
+  - type: 3
+    sprite: {fileID: 21300000, guid: f3ad48530ae1cd448af8b45f34e989cc, type: 3}
+  - type: 4
+    sprite: {fileID: 21300000, guid: 51e0b5452a2255749a4202200390802b, type: 3}
