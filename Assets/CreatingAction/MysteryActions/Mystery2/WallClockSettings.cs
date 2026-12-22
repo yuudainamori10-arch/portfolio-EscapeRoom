@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 //壁掛け時計の針をMystery2Managerが決めた時刻・色に合わせる
+//色を付けるのはパスワードに使う針だけ（黄色の時計は短針、緑の時計は長針）。もう一方の針は白にする
 //左右の時計それぞれにアタッチし、clockSideで配置を指定する（時計は止まったまま）
 public class WallClockSettings : MonoBehaviour, IResetInterface
 {
@@ -15,10 +17,13 @@ public class WallClockSettings : MonoBehaviour, IResetInterface
     [SerializeField] Transform secondHand; //秒針（Clock/Arrow/SecondHand）。色だけ設定し、角度は動かさない
 
     //針の色
-    [SerializeField] Color hourHandColor = Color.white;
+    [FormerlySerializedAs("hourHandColor")]
+    [SerializeField] Color plainHandColor = Color.white; //色を付けない針（短針・長針のうちパスワードに使わない方）
     [SerializeField] Color secondHandColor = Color.black;
-    [SerializeField] Color yellowMinuteHandColor = new Color(1f, 0.92f, 0f, 1f);
-    [SerializeField] Color greenMinuteHandColor = new Color(0f, 1f, 0f, 1f);
+    [FormerlySerializedAs("yellowMinuteHandColor")]
+    [SerializeField] Color yellowHandColor = new Color(1f, 0.92f, 0f, 1f);
+    [FormerlySerializedAs("greenMinuteHandColor")]
+    [SerializeField] Color greenHandColor = new Color(0f, 1f, 0f, 1f);
 
     //モデルの向きに合わせた補正（針が12時を指すときのZ角度と回転方向）
     [SerializeField] float angleOffset = 0f;
@@ -75,12 +80,14 @@ public class WallClockSettings : MonoBehaviour, IResetInterface
         SetHandAngle(hourHand, hourHandBaseEuler, time.HourHandAngle);
         SetHandAngle(minuteHand, minuteHandBaseEuler, time.MinuteHandAngle);
 
-        Color minuteColor = time.MinuteColor == Mystery2Manager.MinuteHandColor.Yellow
-            ? yellowMinuteHandColor
-            : greenMinuteHandColor;
+        //パスワードに使う針にだけ色を付ける
+        Color handColor = time.Color == Mystery2Manager.HandColor.Yellow
+            ? yellowHandColor
+            : greenHandColor;
+        bool isHourColored = time.ColoredHand == Mystery2Manager.Hand.Hour;
 
-        SetHandColor(hourHandRenderers, hourHandColor);
-        SetHandColor(minuteHandRenderers, minuteColor);
+        SetHandColor(hourHandRenderers, isHourColored ? handColor : plainHandColor);
+        SetHandColor(minuteHandRenderers, isHourColored ? plainHandColor : handColor);
 
         //秒針は共有のDefault-Materialのため、MaterialPropertyBlockでこの秒針だけ色を変える
         SetHandColor(secondHandRenderers, secondHandColor);

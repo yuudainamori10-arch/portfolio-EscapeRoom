@@ -16370,10 +16370,10 @@ MonoBehaviour:
   hourHand: {fileID: 599921951}
   minuteHand: {fileID: 599921950}
   secondHand: {fileID: 436376242}
-  hourHandColor: {r: 1, g: 1, b: 1, a: 1}
+  plainHandColor: {r: 1, g: 1, b: 1, a: 1}
   secondHandColor: {r: 0, g: 0, b: 0, a: 1}
-  yellowMinuteHandColor: {r: 1, g: 0.92, b: 0, a: 1}
-  greenMinuteHandColor: {r: 0, g: 1, b: 0, a: 1}
+  yellowHandColor: {r: 1, g: 0.92, b: 0, a: 1}
+  greenHandColor: {r: 0, g: 1, b: 0, a: 1}
   angleOffset: 0
   reverseDirection: 0
 --- !u!1 &605596879 stripped
@@ -25858,10 +25858,10 @@ MonoBehaviour:
   hourHand: {fileID: 1016659925}
   minuteHand: {fileID: 1016659924}
   secondHand: {fileID: 289538441}
-  hourHandColor: {r: 1, g: 1, b: 1, a: 1}
+  plainHandColor: {r: 1, g: 1, b: 1, a: 1}
   secondHandColor: {r: 0, g: 0, b: 0, a: 1}
-  yellowMinuteHandColor: {r: 1, g: 0.92, b: 0, a: 1}
-  greenMinuteHandColor: {r: 0, g: 1, b: 0, a: 1}
+  yellowHandColor: {r: 1, g: 0.92, b: 0, a: 1}
+  greenHandColor: {r: 0, g: 1, b: 0, a: 1}
   angleOffset: 0
   reverseDirection: 0
 --- !u!1 &1029187328
